@@ -1,0 +1,14 @@
+{
+  "NetworkAclName": "sgnacl-web-nacl",
+  "Description": "Final state after step 7. Scenario B removes outbound 110. Scenario C removes inbound 110.",
+  "Inbound": [
+    { "RuleNumber": 100, "Protocol": "tcp", "PortRange": "80", "CidrBlock": "0.0.0.0/0", "RuleAction": "allow", "Purpose": "HTTP requests to the web server" },
+    { "RuleNumber": 110, "Protocol": "tcp", "PortRange": "1024-65535", "CidrBlock": "0.0.0.0/0", "RuleAction": "allow", "Purpose": "Responses to the egress check (ephemeral ports)" },
+    { "RuleNumber": "*", "Protocol": "all", "PortRange": "all", "CidrBlock": "0.0.0.0/0", "RuleAction": "deny" }
+  ],
+  "Outbound": [
+    { "RuleNumber": 100, "Protocol": "tcp", "PortRange": "443", "CidrBlock": "0.0.0.0/0", "RuleAction": "allow", "Purpose": "Egress check to checkip.amazonaws.com" },
+    { "RuleNumber": 110, "Protocol": "tcp", "PortRange": "1024-65535", "CidrBlock": "0.0.0.0/0", "RuleAction": "allow", "Purpose": "Web server responses (ephemeral ports)" },
+    { "RuleNumber": "*", "Protocol": "all", "PortRange": "all", "CidrBlock": "0.0.0.0/0", "RuleAction": "deny" }
+  ]
+}

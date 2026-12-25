@@ -1,0 +1,5 @@
+fields @timestamp, @message
+| parse @message "* * * * * * * * * * * *" as interface_id, srcaddr, srcport, dstaddr, dstport, protocol, tcp_flags, flow_direction, action, start, end, log_status
+| filter action = "REJECT"
+| stats count(*) as flows by flow_direction, tcp_flags, dstport
+| sort flows desc

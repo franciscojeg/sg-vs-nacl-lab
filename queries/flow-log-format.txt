@@ -1,0 +1,1 @@
+${interface-id} ${srcaddr} ${srcport} ${dstaddr} ${dstport} ${protocol} ${tcp-flags} ${flow-direction} ${action} ${start} ${end} ${log-status}

@@ -1,0 +1,5 @@
+fields @timestamp, @message
+| parse @message "* * * * * * * * * * * *" as interface_id, srcaddr, srcport, dstaddr, dstport, protocol, tcp_flags, flow_direction, action, start, end, log_status
+| filter dstport = "80" and action = "REJECT"
+| sort @timestamp desc
+| limit 50
