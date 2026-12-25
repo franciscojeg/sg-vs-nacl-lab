@@ -2,7 +2,7 @@
 
 Lab reproducible para ver con datos reales la diferencia entre Security Groups (stateful) y Network ACLs (stateless) en una VPC. Rompes el acceso de tres formas, lees la firma de cada falla en VPC Flow Logs, comparas con Reachability Analyzer y terminas con CloudFront delante de la instancia.
 
-Artículo completo: <LINK_ARTICULO>
+Artículo completo: <https://dev.to/aws-builders/security-groups-vs-nacls-rompi-mi-vpc-tres-veces-para-ver-la-diferencia-en-flow-logs-4m4d>
 
 ![Arquitectura](diagrama/arquitectura-sg-vs-nacl.png)
 
